@@ -194,26 +194,26 @@ Override: `MEMORY_DB_PATH=/your/preferred/path.sqlite`
 
 ## local-memory-mcp vs. StudioMeyer Memory
 
-Two products, same team, different use cases:
+Use this local version on one machine. For shared access from multiple devices, connect to StudioMeyer Memory.
 
 | | **local-memory-mcp** (this repo) | **StudioMeyer Memory** (hosted) |
 |---|---|---|
-| Where | Your machine (SQLite) | Cloud (Supabase EU Frankfurt) |
-| Tools | 13 | 53 |
-| Search | FTS5 keyword | FTS5 + pgvector semantic + reranking |
+| Where | Your machine (SQLite) | PostgreSQL at Hetzner in Nuremberg, Germany |
+| Tools | 13 | [Depends on profile and permissions](https://github.com/studiomeyer-io/studiomeyer-memory#connect-over-mcp) |
+| Search | FTS5 keyword | Full-text search and pgvector, with automatic reranking on Pro and Team |
 | Multi-device | No | Yes |
 | Multi-agent | No | Yes |
-| Price | Free forever | Free tier / $29 Pro / $49 Team |
+| Price | Free forever | [New monthly subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request |
 | Install | `npx` | [memory.studiomeyer.io](https://memory.studiomeyer.io) |
 | Repo | [local-memory-mcp](https://github.com/studiomeyer-io/local-memory-mcp) | [studiomeyer-memory](https://github.com/studiomeyer-io/studiomeyer-memory) (docs) |
 
-Start local. Upgrade when you need teams or semantic search.
+Existing subscriptions and lifetime licenses keep their terms.
 
 ## Also by StudioMeyer
 
 | Server | What it does | Link |
 |--------|-------------|------|
-| **StudioMeyer Memory** | Hosted AI memory with 53 tools, semantic search, multi-agent | [memory.studiomeyer.io](https://memory.studiomeyer.io) |
+| **StudioMeyer Memory** | Shared knowledge graph and semantic search across compatible AI clients | [memory.studiomeyer.io](https://memory.studiomeyer.io) |
 | **StudioMeyer CRM** | AI-native CRM -- 33 tools, pipeline, leads, revenue | [crm.studiomeyer.io](https://crm.studiomeyer.io) |
 | **StudioMeyer GEO** | AI visibility monitoring -- 23 tools, 8 LLM platforms | [geo.studiomeyer.io](https://geo.studiomeyer.io) |
 | **MCP Crew** | Agent personas for Claude -- 10 tools, 8 roles, 3 workflows | [crew.studiomeyer.io](https://crew.studiomeyer.io) |
