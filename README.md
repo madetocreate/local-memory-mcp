@@ -4,6 +4,9 @@
 
 # local-memory-mcp
 
+> [!WARNING]
+> **This fork is outdated.** It stopped at version 1.0.7 with 13 tools. Development, releases and issues are at **[studiomeyer-io/local-memory-mcp](https://github.com/studiomeyer-io/local-memory-mcp)**. The npm package `@studiomeyer/local-memory-mcp` is built from that repository, so the `npx` commands below install the current version and not the code in this fork.
+
 **Persistent local memory for Claude, Cursor & Codex. 13 tools. No cloud. No API keys.**
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -180,17 +183,19 @@ Override: `MEMORY_DB_PATH=/your/preferred/path.sqlite`
 
 | Feature | local-memory-mcp | Official MCP Memory | MemPalace | Mem0 | Zep |
 |---------|-----------------|---------------------|-----------|------|-----|
-| Local-first | Yes | Yes | Yes | No (cloud) | No (cloud) |
-| Knowledge Graph | Yes (entities + relations) | Yes (triples) | No | Paid tier | No |
-| Duplicate Guard | Yes (FTS5 similarity) | No | No | Unknown | Unknown |
+| Local-first | Yes | Yes | Yes | Yes (OSS) / No (Platform) | No (Zep, cloud) / Yes (Graphiti OSS, self-hosted) |
+| Knowledge Graph | Yes (entities + relations) | Yes (triples) | Yes (SQLite) | Platform only | Yes (temporal) |
+| Duplicate Guard | Yes (FTS5 similarity) | No | Yes (similarity) | Unknown | Unknown |
 | Decision Tracking | Yes | No | No | No | No |
-| Session Context | Yes (auto-load) | No | No | No | No |
-| Full-Text Search | FTS5 + bm25 | No | No (vector only) | Vector | Vector |
-| Tools | 13 | 5 | 29 | API | API |
-| Language | TypeScript | TypeScript | Python | Python | Python |
-| Storage | SQLite | JSON file | ChromaDB | Cloud | Cloud |
-| Install | `npx` | `npx` | `pip` + venv | Sign up | Sign up |
-| Price | Free forever | Free | Free | $0-249/mo | $0-499/mo |
+| Session Context | Yes (auto-load) | No | Yes (`wake-up`) | No | Yes (Zep Context Block) / No (Graphiti) |
+| Full-Text Search | FTS5 + bm25 | No | BM25 + vector | Vector + BM25 where supported | BM25 + vector, optional graph traversal |
+| Tools | 13 | 9 | 47 | API | API |
+| Language | TypeScript | TypeScript | Python | Python + TypeScript | Python (Graphiti) |
+| Storage | SQLite | JSON file | ChromaDB (default) + SQLite | Configurable vector store (OSS) / Cloud (Platform) | Cloud (Zep) / Neo4j, FalkorDB, Neptune or Relate (Graphiti) |
+| Install | `npx` | `npx` | `pip` + venv | `pip` or `npm` for OSS, account for Platform | Sign up (Zep) / `pip` (Graphiti) |
+| Price | Free forever | Free | Free | OSS is free (Apache 2.0). Platform offers Free and Custom plans | Graphiti is free (Apache 2.0). Zep has a free tier, paid plans from $125/mo |
+
+Competitor cells were corrected on 27 December 2026. The [main repository](https://github.com/studiomeyer-io/local-memory-mcp#comparison) has the full table with sources.
 
 ## local-memory-mcp vs. StudioMeyer Memory
 
